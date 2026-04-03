@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Petras Fitness Center Lagos — Premium gym memberships, personal training, virtual classes & online booking. Join the strongest community in Lagos.">
+<meta name="keywords" content="gym Lagos, fitness center Lagos, personal training Lagos, Petras Fitness, workout Lagos">
+<meta property="og:title" content="Petras Fitness Center | Lagos">
+<meta property="og:description" content="Train smarter. Live stronger. Join Petras Fitness — Lagos's premier fitness destination.">
+<title>Petras Fitness Center | Lagos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080a0c;
+    --dark: #0f1215;
+    --card: #141820;
+    --card2: #1a1f28;
+    --accent: #d4f53c;
+    --accent2: #ff4d1c;
+    --white: #f0ede8;
+    --muted: #7a8291;
+    --border: rgba(212,245,60,0.12);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor { position: fixed; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform 0.1s; }
+  .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1px solid rgba(212,245,60,0.5); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all 0.18s ease; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(8,10,12,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent); color: var(--black);
+    padding: 0.6rem 1.6rem; font-size: 0.78rem;
+    letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700;
+    text-decoration: none; border: none; cursor: pointer;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #fff; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; position: relative;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 4rem 5rem;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to top, #080a0c 20%, transparent 60%),
+      linear-gradient(135deg, rgba(212,245,60,0.06) 0%, transparent 50%),
+      url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80') center/cover no-repeat;
+  }
+  .hero-tag {
+    position: absolute; top: 120px; right: 4rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--accent); padding: 0.4rem 1rem;
+    animation: fadeSlideLeft 1s ease 0.5s both;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 1.5rem;
+    animation: fadeSlideUp 0.8s ease 0.2s both;
+  }
+  .hero-badge::before { content: ''; width: 30px; height: 1px; background: var(--accent); }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 12vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    animation: fadeSlideUp 0.8s ease 0.4s both;
+  }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero-sub {
+    max-width: 520px; color: var(--muted); font-size: 1.1rem; line-height: 1.6;
+    margin: 1.5rem 0 2.5rem;
+    animation: fadeSlideUp 0.8s ease 0.6s both;
+  }
+  .hero-ctas {
+    display: flex; gap: 1rem; align-items: center;
+    animation: fadeSlideUp 0.8s ease 0.8s both;
+  }
+  .btn-primary {
+    background: var(--accent); color: var(--black);
+    padding: 1rem 2.5rem; font-weight: 700; font-size: 0.85rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: transform 0.2s, background 0.2s;
+  }
+  .btn-primary:hover { background: #fff; transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(240,237,232,0.3); color: var(--white);
+    padding: 1rem 2.5rem; font-size: 0.85rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    text-decoration: none; background: transparent;
+    cursor: pointer; transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-stats {
+    position: absolute; right: 4rem; bottom: 5rem;
+    display: flex; flex-direction: column; gap: 1.5rem;
+    animation: fadeSlideLeft 0.8s ease 1s both;
+  }
+  .stat { text-align: right; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--accent); line-height: 1; }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .scroll-indicator {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: bounce 2s infinite;
+  }
+  .scroll-indicator span { font-size: 0.65rem; letter-spacing: 0.3em; color: var(--muted); text-transform: uppercase; }
+  .scroll-indicator::after { content: '↓'; color: var(--accent); font-size: 1.2rem; }
+
+  /* TICKER */
+  .ticker {
+    background: var(--accent); padding: 0.8rem 0;
+    overflow: hidden; white-space: nowrap;
+  }
+  .ticker-inner { display: inline-flex; animation: ticker 18s linear infinite; }
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1rem;
+    letter-spacing: 0.15em; color: var(--black);
+    padding: 0 2rem;
+  }
+  .ticker-item::after { content: '◆'; margin-left: 2rem; color: rgba(0,0,0,0.3); }
+
+  /* SECTIONS SHARED */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem); line-height: 0.95;
+    margin-bottom: 1rem;
+  }
+  .section-title em { color: var(--accent); font-style: normal; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .about-img-wrap {
+    position: relative; aspect-ratio: 3/4; overflow: hidden;
+  }
+  .about-img-wrap img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(20%); }
+  .about-img-wrap::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(212,245,60,0.15));
+  }
+  .about-box {
+    position: absolute; bottom: -1px; right: -1px;
+    background: var(--accent); color: var(--black);
+    padding: 1.5rem 2rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; letter-spacing: 0.05em;
+  }
+  .about-content p { color: var(--muted); line-height: 1.8; margin-bottom: 1.2rem; font-size: 1.05rem; }
+  .about-features { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .about-feature {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem; border: 1px solid var(--border);
+    background: var(--card);
+  }
+  .about-feature-icon { font-size: 1.4rem; }
+  .about-feature strong { display: block; font-size: 0.85rem; letter-spacing: 0.08em; color: var(--white); }
+  .about-feature span { font-size: 0.8rem; color: var(--muted); }
+
+  /* CLASSES */
+  .classes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; margin-top: 3rem; background: var(--border); }
+  .class-card {
+    background: var(--card); padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+  }
+  .class-card:hover { background: var(--card2); }
+  .class-card:hover .class-arrow { opacity: 1; transform: translateX(0); }
+  .class-tag {
+    display: inline-block; background: var(--accent); color: var(--black);
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    font-weight: 700; padding: 0.25rem 0.6rem; margin-bottom: 1rem;
+  }
+  .class-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.03em; margin-bottom: 0.5rem; }
+  .class-info { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 1rem; }
+  .class-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+  .class-arrow {
+    position: absolute; bottom: 1.5rem; right: 1.5rem;
+    color: var(--accent); font-size: 1.4rem;
+    opacity: 0; transform: translateX(-8px); transition: all 0.3s;
+  }
+
+  /* SCHEDULE TABLE */
+  .schedule-wrap { margin-top: 3rem; overflow-x: auto; }
+  .schedule-tabs { display: flex; gap: 0; margin-bottom: 0; }
+  .tab-btn {
+    padding: 0.7rem 1.8rem; background: var(--card); border: none;
+    color: var(--muted); font-size: 0.78rem; letter-spacing: 0.15em;
+    text-transform: uppercase; cursor: pointer; font-family: 'Barlow', sans-serif;
+    border-bottom: 2px solid transparent; transition: all 0.2s;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--card2); }
+  .schedule-table { width: 100%; border-collapse: collapse; }
+  .schedule-table th {
+    padding: 1rem 1.5rem; background: var(--card2);
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); text-align: left; border-bottom: 1px solid var(--border);
+  }
+  .schedule-table td {
+    padding: 1rem 1.5rem; border-bottom: 1px solid var(--border);
+    font-size: 0.9rem; vertical-align: middle;
+  }
+  .schedule-table tr:hover td { background: var(--card); }
+  .badge {
+    display: inline-block; padding: 0.2rem 0.6rem;
+    font-size: 0.65rem; letter-spacing: 0.1em; font-weight: 700;
+    text-transform: uppercase;
+  }
+  .badge-open { background: rgba(212,245,60,0.15); color: var(--accent); }
+  .badge-full { background: rgba(255,77,28,0.15); color: var(--accent2); }
+  .badge-virtual { background: rgba(100,160,255,0.15); color: #64a0ff; }
+
+  /* COACHES */
+  .coaches-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .coach-card { position: relative; overflow: hidden; }
+  .coach-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; filter: grayscale(30%); transition: filter 0.4s, transform 0.4s; }
+  .coach-card:hover .coach-img { filter: grayscale(0%); transform: scale(1.03); }
+  .coach-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(8,10,12,0.95) 70%, transparent);
+    padding: 3rem 1.5rem 1.5rem;
+  }
+  .coach-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.03em; }
+  .coach-role { font-size: 0.75rem; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; margin-bottom: 0.8rem; }
+  .coach-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .coach-tag {
+    font-size: 0.65rem; padding: 0.2rem 0.6rem; border: 1px solid var(--border);
+    color: var(--muted); letter-spacing: 0.08em;
+  }
+
+  /* VIRTUAL + VIDEO */
+  .virtual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+  .virtual-card {
+    background: var(--card); position: relative; overflow: hidden;
+    padding: 2.5rem; border: 1px solid var(--border);
+    transition: border-color 0.3s;
+  }
+  .virtual-card:hover { border-color: var(--accent); }
+  .virtual-card.featured { background: var(--accent); color: var(--black); grid-row: span 2; }
+  .virtual-card.featured .vc-label { color: rgba(0,0,0,0.5); }
+  .virtual-card.featured .vc-title { color: var(--black); }
+  .virtual-card.featured .vc-desc { color: rgba(0,0,0,0.7); }
+  .vc-label { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+  .vc-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .vc-title { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.03em; margin-bottom: 0.8rem; }
+  .vc-desc { font-size: 0.88rem; line-height: 1.7; color: var(--muted); }
+  .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+  .video-thumb {
+    position: relative; aspect-ratio: 16/9; overflow: hidden; cursor: pointer;
+    background: var(--card2);
+  }
+  .video-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+  .video-thumb:hover img { transform: scale(1.06); }
+  .play-btn {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(8,10,12,0.4);
+  }
+  .play-circle {
+    width: 44px; height: 44px; border: 2px solid #fff;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; transition: background 0.2s;
+  }
+  .video-thumb:hover .play-circle { background: var(--accent); border-color: var(--accent); color: var(--black); }
+  .video-label { padding: 0.6rem; font-size: 0.78rem; color: var(--muted); }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; margin-top: 3rem; background: var(--border); }
+  .pricing-card { background: var(--card); padding: 2.5rem 2rem; position: relative; }
+  .pricing-card.popular { background: var(--accent); color: var(--black); }
+  .pricing-card.popular .plan-name,
+  .pricing-card.popular .plan-price,
+  .pricing-card.popular .plan-per { color: var(--black); }
+  .pricing-card.popular .plan-feature { color: rgba(0,0,0,0.7); border-color: rgba(0,0,0,0.15); }
+  .pricing-card.popular .plan-feature::before { color: var(--black); }
+  .popular-badge {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    background: var(--black); color: var(--accent);
+    font-size: 0.65rem; letter-spacing: 0.15em; padding: 0.25rem 0.6rem; text-transform: uppercase; font-weight: 700;
+  }
+  .plan-name { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem; }
+  .plan-price { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; line-height: 1; color: var(--white); }
+  .plan-per { font-size: 0.8rem; color: var(--muted); margin-bottom: 2rem; }
+  .plan-features { list-style: none; margin-bottom: 2rem; }
+  .plan-feature {
+    padding: 0.7rem 0; border-bottom: 1px solid var(--border);
+    font-size: 0.88rem; color: var(--muted);
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .plan-feature::before { content: '✓'; color: var(--accent); font-weight: 700; }
+  .plan-feature.disabled { opacity: 0.35; }
+  .plan-feature.disabled::before { content: '×'; color: var(--muted); }
+  .btn-plan {
+    width: 100%; padding: 0.9rem; font-size: 0.8rem;
+    letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700;
+    cursor: pointer; font-family: 'Barlow', sans-serif;
+    border: none; transition: all 0.2s;
+  }
+  .btn-plan-dark { background: var(--accent); color: var(--black); }
+  .btn-plan-dark:hover { background: #fff; }
+  .btn-plan-light { background: var(--black); color: var(--accent); }
+  .btn-plan-light:hover { background: rgba(0,0,0,0.7); }
+
+  /* BOOKING */
+  .booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+  .booking-form { background: var(--card); padding: 2.5rem; border: 1px solid var(--border); }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-label { display: block; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; background: var(--dark); border: 1px solid var(--border);
+    color: var(--white); padding: 0.9rem 1rem; font-size: 0.9rem;
+    font-family: 'Barlow', sans-serif; font-weight: 300;
+    outline: none; transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--accent); }
+  .form-select option { background: var(--dark); }
+  .form-textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .booking-info h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; margin-bottom: 1.5rem; }
+  .booking-benefits { display: flex; flex-direction: column; gap: 1.2rem; margin-bottom: 2.5rem; }
+  .booking-benefit { display: flex; align-items: flex-start; gap: 1rem; }
+  .benefit-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .benefit-text strong { display: block; font-size: 0.9rem; color: var(--white); margin-bottom: 0.2rem; }
+  .benefit-text span { font-size: 0.82rem; color: var(--muted); }
+  .contact-box { background: var(--card); padding: 1.5rem; border-left: 3px solid var(--accent); }
+  .contact-box h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .contact-item { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; font-size: 0.88rem; color: var(--muted); }
+  .contact-item:last-child { margin-bottom: 0; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--accent); color: var(--black);
+    padding: 1rem 2rem; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em;
+    z-index: 999; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); border-top: 1px solid var(--border);
+    padding: 4rem 4rem 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand .logo { display: block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; max-width: 280px; }
+  .footer-col h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--white); margin-bottom: 1.2rem; }
+  .footer-col a { display: block; color: var(--muted); font-size: 0.85rem; text-decoration: none; margin-bottom: 0.6rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(8,10,12,0.92); z-index: 200;
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card); max-width: 420px; width: 90%;
+    padding: 2.5rem; border: 1px solid var(--border); position: relative;
+    animation: fadeSlideUp 0.3s ease;
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; color: var(--muted); font-size: 1.4rem; cursor: pointer;
+  }
+  .modal-close:hover { color: var(--accent); }
+  .modal h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; margin-bottom: 0.5rem; }
+  .modal p { color: var(--muted); font-size: 0.88rem; margin-bottom: 1.5rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeSlideLeft { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 0 1.5rem 4rem; }
+    .hero-stats { display: none; }
+    .hero-tag { display: none; }
+    .about-grid, .virtual-grid, .booking-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .classes-grid, .coaches-grid, .pricing-grid, .footer-grid { grid-template-columns: 1fr; }
+    .video-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="logo" href="#"><span>PETRAS</span> FITNESS</a>
+  <ul class="nav-links">
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#coaches">Coaches</a></li>
+    <li><a href="#virtual">Virtual</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#booking">Contact</a></li>
+  </ul>
+  <a href="#pricing" class="nav-cta">Join Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">Lagos's Premier Gym</div>
+  <div class="hero-badge">Est. 2018 — Dorban Hotel, Ikotun</div>
+  <h1>TRAIN<br><em>HARD.</em><br>LIVE<br>STRONG.</h1>
+  <p class="hero-sub">Petras Fitness Center — where elite coaching meets world-class facilities. Real results, real community, right here in Lagos.</p>
+  <div class="hero-ctas">
+    <a href="#booking" class="btn-primary">Book a Free Trial</a>
+    <a href="#classes" class="btn-outline">See Classes</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Active Members</div></div>
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">Expert Coaches</div></div>
+    <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Weekly Classes</div></div>
+  </div>
+  <div class="scroll-indicator"><span>Scroll</span></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">STRENGTH TRAINING</span>
+    <span class="ticker-item">HIIT CLASSES</span>
+    <span class="ticker-item">YOGA & FLEXIBILITY</span>
+    <span class="ticker-item">BOXING</span>
+    <span class="ticker-item">VIRTUAL SESSIONS</span>
+    <span class="ticker-item">PERSONAL COACHING</span>
+    <span class="ticker-item">NUTRITION PLANS</span>
+    <span class="ticker-item">STRENGTH TRAINING</span>
+    <span class="ticker-item">HIIT CLASSES</span>
+    <span class="ticker-item">YOGA & FLEXIBILITY</span>
+    <span class="ticker-item">BOXING</span>
+    <span class="ticker-item">VIRTUAL SESSIONS</span>
+    <span class="ticker-item">PERSONAL COACHING</span>
+    <span class="ticker-item">NUTRITION PLANS</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" style="background: var(--dark);">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80" alt="Petras Fitness Training Floor">
+      <div class="about-box">Since 2018<br>Lagos's Best</div>
+    </div>
+    <div class="about-content">
+      <div class="section-label reveal">About Us</div>
+      <h2 class="section-title reveal">MORE THAN A <em>GYM.</em></h2>
+      <p class="reveal">At Petras Fitness Center, we believe fitness is a lifestyle, not just a routine. Nestled in the heart of Lagos, we've built more than a gym — we've built a community of driven individuals who push each other to greatness every single day.</p>
+      <p class="reveal">With state-of-the-art equipment, certified coaches, and a culture of excellence, every visit to Petras is an investment in your strongest self.</p>
+      <div class="about-features">
+        <div class="about-feature reveal">
+          <div class="about-feature-icon">🏋️</div>
+          <div>
+            <strong>World-Class Equipment</strong>
+            <span>Modern machines, free weights, functional zones</span>
+          </div>
+        </div>
+        <div class="about-feature reveal">
+          <div class="about-feature-icon">🎯</div>
+          <div>
+            <strong>Certified Coaches</strong>
+            <span>12 internationally certified personal trainers</span>
+          </div>
+        </div>
+        <div class="about-feature reveal">
+          <div class="about-feature-icon">📱</div>
+          <div>
+            <strong>Train Anywhere</strong>
+            <span>Live virtual classes & recorded video library</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSES -->
+<section id="classes">
+  <div class="section-label reveal">What We Offer</div>
+  <h2 class="section-title reveal">OUR <em>CLASSES</em></h2>
+
+  <div class="classes-grid reveal">
+    <div class="class-card">
+      <div class="class-tag">High Intensity</div>
+      <div class="class-name">HIIT BLAST</div>
+      <div class="class-info">⏱ 45 min &nbsp;·&nbsp; 🔥 Advanced</div>
+      <div class="class-desc">Maximum calorie burn in minimum time. This class alternates explosive intervals with brief recovery to torch fat and build endurance.</div>
+      <div class="class-arrow">→</div>
+    </div>
+    <div class="class-card">
+      <div class="class-tag">Strength</div>
+      <div class="class-name">IRON TEMPLE</div>
+      <div class="class-info">⏱ 60 min &nbsp;·&nbsp; 💪 All Levels</div>
+      <div class="class-desc">Compound lifts, progressive overload, and coached form correction. Build real, functional strength from the ground up.</div>
+      <div class="class-arrow">→</div>
+    </div>
+    <div class="class-card">
+      <div class="class-tag">Mind & Body</div>
+      <div class="class-name">FLOW YOGA</div>
+      <div class="class-info">⏱ 60 min &nbsp;·&nbsp; 🧘 Beginner</div>
+      <div class="class-desc">Guided Vinyasa flows that improve flexibility, balance, and mental clarity. The perfect complement to any training routine.</div>
+      <div class="class-arrow">→</div>
+    </div>
+    <div class="class-card">
+      <div class="class-tag">Combat</div>
+      <div class="class-name">BOX FIT</div>
+      <div class="class-info">⏱ 50 min &nbsp;·&nbsp; 🥊 Intermediate</div>
+      <div class="class-desc">Technique-driven boxing drills combined with cardio conditioning. Build power, speed, and fierce confidence.</div>
+      <div class="class-arrow">→</div>
+    </div>
+    <div class="class-card">
+      <div class="class-tag">Cardio</div>
+      <div class="class-name">CYCLE RUSH</div>
+      <div class="class-info">⏱ 45 min &nbsp;·&nbsp; 🚴 All Levels</div>
+      <div class="class-desc">High-energy indoor cycling to pumping playlists. Sweat, burn, and push through every hill with your tribe by your side.</div>
+      <div class="class-arrow">→</div>
+    </div>
+    <div class="class-card">
+      <div class="class-tag">Functional</div>
+      <div class="class-name">CROSSPOWER</div>
+      <div class="class-info">⏱ 55 min &nbsp;·&nbsp; 🏆 Advanced</div>
+      <div class="class-desc">Functional movement patterns, kettlebells, and gymnastics-inspired flows. Forge an athletic, resilient body built for real life.</div>
+      <div class="class-arrow">→</div>
+    </div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <div class="schedule-wrap reveal" style="margin-top: 4rem;">
+    <div class="section-label">Weekly Schedule</div>
+    <div class="schedule-tabs">
+      <button class="tab-btn active" onclick="showDay(this,'mon')">Mon</button>
+      <button class="tab-btn" onclick="showDay(this,'tue')">Tue</button>
+      <button class="tab-btn" onclick="showDay(this,'wed')">Wed</button>
+      <button class="tab-btn" onclick="showDay(this,'thu')">Thu</button>
+      <button class="tab-btn" onclick="showDay(this,'fri')">Fri</button>
+      <button class="tab-btn" onclick="showDay(this,'sat')">Sat</button>
+    </div>
+    <table class="schedule-table" id="schedule-table">
+      <thead>
+        <tr>
+          <th>Time</th><th>Class</th><th>Coach</th><th>Duration</th><th>Status</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="schedule-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- COACHES -->
+<section id="coaches" style="background: var(--dark);">
+  <div class="section-label reveal">Meet the Team</div>
+  <h2 class="section-title reveal">WORLD-CLASS <em>COACHES</em></h2>
+  <div class="coaches-grid">
+    <div class="coach-card reveal">
+      <img class="coach-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" alt="Coach Emeka">
+      <div class="coach-info">
+        <div class="coach-name">EMEKA OKONKWO</div>
+        <div class="coach-role">Head Coach — Strength & Conditioning</div>
+        <div class="coach-tags">
+          <span class="coach-tag">CSCS Certified</span>
+          <span class="coach-tag">Olympic Lifting</span>
+          <span class="coach-tag">Nutrition</span>
+        </div>
+      </div>
+    </div>
+    <div class="coach-card reveal">
+      <img class="coach-img" src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=600&q=80" alt="Coach Amaka">
+      <div class="coach-info">
+        <div class="coach-name">AMAKA IBRAHIM</div>
+        <div class="coach-role">Yoga & Wellness Coach</div>
+        <div class="coach-tags">
+          <span class="coach-tag">200hr RYT</span>
+          <span class="coach-tag">Vinyasa</span>
+          <span class="coach-tag">Mindfulness</span>
+        </div>
+      </div>
+    </div>
+    <div class="coach-card reveal">
+      <img class="coach-img" src="https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?w=600&q=80" alt="Coach Chidi">
+      <div class="coach-info">
+        <div class="coach-name">CHIDI MENSAH</div>
+        <div class="coach-role">HIIT & Boxing Specialist</div>
+        <div class="coach-tags">
+          <span class="coach-tag">ACE Certified</span>
+          <span class="coach-tag">Combat Sports</span>
+          <span class="coach-tag">HIIT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIRTUAL & VIDEO -->
+<section id="virtual">
+  <div class="section-label reveal">Train Anywhere</div>
+  <h2 class="section-title reveal">VIRTUAL <em>FITNESS</em></h2>
+  <div class="virtual-grid reveal">
+    <div class="virtual-card featured">
+      <div class="vc-label">Our Signature Offer</div>
+      <div class="vc-icon">📡</div>
+      <div class="vc-title">LIVE VIRTUAL CLASSES</div>
+      <div class="vc-desc">Can't make it to the gym? Join our expert coaches in real-time from anywhere in the world. Full interaction, live Q&A, and the same energy as an in-person session — zero commute required.</div>
+      <br>
+      <a href="#booking" class="btn-primary" style="display:inline-block; margin-top:1.5rem; text-decoration:none;">Book Live Class →</a>
+    </div>
+    <div class="virtual-card">
+      <div class="vc-label">On Demand</div>
+      <div class="vc-icon">🎬</div>
+      <div class="vc-title">VIDEO LIBRARY</div>
+      <div class="vc-desc">Hundreds of recorded workouts available 24/7 — from 10-minute mobility flows to 60-minute strength sessions. Train at your pace, on your schedule.</div>
+    </div>
+    <div class="virtual-card">
+      <div class="vc-label">Personalized</div>
+      <div class="vc-icon">📋</div>
+      <div class="vc-title">CUSTOM PROGRAMS</div>
+      <div class="vc-desc">Get a tailored workout and nutrition plan delivered digitally — built around your goals, fitness level, and schedule by our certified coaches.</div>
+    </div>
+  </div>
+
+  <div class="section-label reveal" style="margin-top: 4rem;">Video Library Preview</div>
+  <div class="video-grid reveal">
+    <div class="video-thumb">
+      <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80" alt="HIIT Video">
+      <div class="play-btn"><div class="play-circle">▶</div></div>
+      <div class="video-label">20-min HIIT Burn</div>
+    </div>
+    <div class="video-thumb">
+      <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80" alt="Yoga Video">
+      <div class="play-btn"><div class="play-circle">▶</div></div>
+      <div class="video-label">Morning Yoga Flow</div>
+    </div>
+    <div class="video-thumb">
+      <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80" alt="Strength Video">
+      <div class="play-btn"><div class="play-circle">▶</div></div>
+      <div class="video-label">Full Body Strength</div>
+    </div>
+    <div class="video-thumb">
+      <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&q=80" alt="Boxing Video">
+      <div class="play-btn"><div class="play-circle">▶</div></div>
+      <div class="video-label">Boxing Fundamentals</div>
+    </div>
+    <div class="video-thumb">
+      <img src="https://images.unsplash.com/photo-1571019613576-2b22c76fd955?w=600&q=80" alt="Core Video">
+      <div class="play-btn"><div class="play-circle">▶</div></div>
+      <div class="video-label">Core & Abs Blast</div>
+    </div>
+    <div class="video-thumb">
+      <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?w=600&q=80" alt="Cycling Video">
+      <div class="play-btn"><div class="play-circle">▶</div></div>
+      <div class="video-label">Cycle Endurance</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background: var(--dark);">
+  <div class="section-label reveal">Membership Plans</div>
+  <h2 class="section-title reveal">FLEXIBLE <em>PRICING</em></h2>
+  <div class="pricing-grid reveal">
+    <div class="pricing-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">₦15,000</div>
+      <div class="plan-per">/ month</div>
+      <ul class="plan-features">
+        <li class="plan-feature">Gym floor access</li>
+        <li class="plan-feature">5 group classes / month</li>
+        <li class="plan-feature">Locker room access</li>
+        <li class="plan-feature disabled">Virtual classes</li>
+        <li class="plan-feature disabled">Video library</li>
+        <li class="plan-feature disabled">Personal training</li>
+      </ul>
+      <button class="btn-plan btn-plan-dark" onclick="openModal('Starter Plan')">Get Started</button>
+    </div>
+    <div class="pricing-card popular">
+      <div class="popular-badge">Most Popular</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">₦28,000</div>
+      <div class="plan-per">/ month</div>
+      <ul class="plan-features">
+        <li class="plan-feature">Unlimited gym access</li>
+        <li class="plan-feature">Unlimited group classes</li>
+        <li class="plan-feature">Live virtual classes</li>
+        <li class="plan-feature">Full video library</li>
+        <li class="plan-feature">1 PT session / month</li>
+        <li class="plan-feature disabled">Nutrition coaching</li>
+      </ul>
+      <button class="btn-plan btn-plan-light" onclick="openModal('Pro Plan')">Get Started</button>
+    </div>
+    <div class="pricing-card">
+      <div class="plan-name">Elite</div>
+      <div class="plan-price">₦48,000</div>
+      <div class="plan-per">/ month</div>
+      <ul class="plan-features">
+        <li class="plan-feature">Everything in Pro</li>
+        <li class="plan-feature">4 PT sessions / month</li>
+        <li class="plan-feature">Nutrition coaching</li>
+        <li class="plan-feature">Custom workout plan</li>
+        <li class="plan-feature">Priority class booking</li>
+        <li class="plan-feature">Guest passes (2/mo)</li>
+      </ul>
+      <button class="btn-plan btn-plan-dark" onclick="openModal('Elite Plan')">Get Started</button>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING / CONTACT -->
+<section id="booking">
+  <div class="section-label reveal">Get Started</div>
+  <h2 class="section-title reveal">BOOK YOUR <em>FREE TRIAL</em></h2>
+  <div class="booking-grid">
+    <div class="booking-form reveal">
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;margin-bottom:1.5rem;letter-spacing:0.03em;">Registration Form</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="John">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" type="text" placeholder="Doe">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="john@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input class="form-input" type="tel" placeholder="+234 800 000 0000">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Interested In</label>
+        <select class="form-select">
+          <option>Select a class / service</option>
+          <option>Free Trial Session</option>
+          <option>HIIT Blast</option>
+          <option>Iron Temple (Strength)</option>
+          <option>Flow Yoga</option>
+          <option>Box Fit</option>
+          <option>Virtual Classes</option>
+          <option>Personal Training</option>
+          <option>Membership Tour</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Preferred Date</label>
+        <input class="form-input" type="date">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message (Optional)</label>
+        <textarea class="form-textarea" placeholder="Tell us about your fitness goals..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;padding:1rem;border:none;font-size:0.85rem;letter-spacing:0.15em;" onclick="submitForm()">Book Free Trial →</button>
+    </div>
+
+    <div class="booking-info reveal">
+      <h3>Why Start at Petras?</h3>
+      <div class="booking-benefits">
+        <div class="booking-benefit">
+          <div class="benefit-icon">🎯</div>
+          <div class="benefit-text">
+            <strong>No Commitment Trial</strong>
+            <span>Walk in, try a class or session completely free — no strings attached.</span>
+          </div>
+        </div>
+        <div class="booking-benefit">
+          <div class="benefit-icon">⚡</div>
+          <div class="benefit-text">
+            <strong>Instant Confirmation</strong>
+            <span>Receive your booking confirmation via WhatsApp or email within minutes.</span>
+          </div>
+        </div>
+        <div class="booking-benefit">
+          <div class="benefit-icon">🏆</div>
+          <div class="benefit-text">
+            <strong>Expert Onboarding</strong>
+            <span>A certified coach will assess your goals and guide your first session personally.</span>
+          </div>
+        </div>
+        <div class="booking-benefit">
+          <div class="benefit-icon">💳</div>
+          <div class="benefit-text">
+            <strong>Secure Online Payments</strong>
+            <span>Pay for membership or classes securely online — card, bank transfer, or USSD.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-box">
+        <h4>Contact & Location</h4>
+        <div class="contact-item">📍 Dorban Hotel Lagos Omole, Ikotun, Lagos</div>
+        <div class="contact-item">📞 +234 806 744 5669</div>
+        <div class="contact-item">💬 WhatsApp: +234 806 744 5669</div>
+        <div class="contact-item">🕐 Mon–Sat: 9:00 AM – 9:00 PM</div>
+        <div class="contact-item">🗓 Sunday: Closed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo"><span>PETRAS</span> FITNESS</span>
+      <p>Lagos's most dedicated fitness community. We build stronger bodies and stronger minds — one rep at a time.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Classes</h4>
+      <a href="#classes">HIIT Blast</a>
+      <a href="#classes">Iron Temple</a>
+      <a href="#classes">Flow Yoga</a>
+      <a href="#classes">Box Fit</a>
+      <a href="#classes">Cycle Rush</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#virtual">Virtual Classes</a>
+      <a href="#virtual">Video Library</a>
+      <a href="#coaches">Personal Training</a>
+      <a href="#pricing">Membership</a>
+    </div>
+    <div class="footer-col">
+      <h4>Visit Us</h4>
+      <a href="#">Dorban Hotel, Omole</a>
+      <a href="#">Ikotun, Lagos</a>
+      <a href="tel:+2348067445669">+234 806 744 5669</a>
+      <a href="#booking">Book a Tour</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Petras Fitness Center. All rights reserved.</span>
+    <span style="color: var(--accent);">Lagos's #1 Fitness Destination</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>JOIN PETRAS</h2>
+    <p id="modal-plan">Sign up today and start your transformation.</p>
+    <div class="form-group">
+      <label class="form-label">Your Name</label>
+      <input class="form-input" type="text" placeholder="Full Name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Phone / WhatsApp</label>
+      <input class="form-input" type="tel" placeholder="+234 ...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input class="form-input" type="email" placeholder="you@email.com">
+    </div>
+    <button class="btn-primary" style="width:100%;padding:1rem;border:none;font-size:0.85rem;letter-spacing:0.15em;" onclick="submitModal()">Confirm Sign Up →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 60);
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Schedule data
+const scheduleData = {
+  mon: [
+    { time: '6:00 AM', cls: 'Iron Temple', coach: 'Emeka Okonkwo', dur: '60 min', status: 'open' },
+    { time: '9:00 AM', cls: 'Flow Yoga', coach: 'Amaka Ibrahim', dur: '60 min', status: 'open' },
+    { time: '12:00 PM', cls: 'HIIT Blast', coach: 'Chidi Mensah', dur: '45 min', status: 'full' },
+    { time: '4:00 PM', cls: 'Box Fit', coach: 'Chidi Mensah', dur: '50 min', status: 'open' },
+    { time: '6:00 PM', cls: 'Cycle Rush (Virtual)', coach: 'Amaka Ibrahim', dur: '45 min', status: 'virtual' },
+  ],
+  tue: [
+    { time: '7:00 AM', cls: 'Crosspower', coach: 'Emeka Okonkwo', dur: '55 min', status: 'open' },
+    { time: '10:00 AM', cls: 'HIIT Blast (Virtual)', coach: 'Chidi Mensah', dur: '45 min', status: 'virtual' },
+    { time: '1:00 PM', cls: 'Flow Yoga', coach: 'Amaka Ibrahim', dur: '60 min', status: 'open' },
+    { time: '5:00 PM', cls: 'Iron Temple', coach: 'Emeka Okonkwo', dur: '60 min', status: 'full' },
+  ],
+  wed: [
+    { time: '6:00 AM', cls: 'HIIT Blast', coach: 'Chidi Mensah', dur: '45 min', status: 'open' },
+    { time: '9:00 AM', cls: 'Box Fit', coach: 'Chidi Mensah', dur: '50 min', status: 'open' },
+    { time: '12:00 PM', cls: 'Flow Yoga (Virtual)', coach: 'Amaka Ibrahim', dur: '60 min', status: 'virtual' },
+    { time: '4:00 PM', cls: 'Iron Temple', coach: 'Emeka Okonkwo', dur: '60 min', status: 'open' },
+    { time: '7:00 PM', cls: 'Cycle Rush', coach: 'Amaka Ibrahim', dur: '45 min', status: 'open' },
+  ],
+  thu: [
+    { time: '7:00 AM', cls: 'Crosspower (Virtual)', coach: 'Emeka Okonkwo', dur: '55 min', status: 'virtual' },
+    { time: '10:00 AM', cls: 'HIIT Blast', coach: 'Chidi Mensah', dur: '45 min', status: 'open' },
+    { time: '5:00 PM', cls: 'Box Fit', coach: 'Chidi Mensah', dur: '50 min', status: 'full' },
+    { time: '7:00 PM', cls: 'Flow Yoga', coach: 'Amaka Ibrahim', dur: '60 min', status: 'open' },
+  ],
+  fri: [
+    { time: '6:00 AM', cls: 'Iron Temple', coach: 'Emeka Okonkwo', dur: '60 min', status: 'open' },
+    { time: '9:00 AM', cls: 'HIIT Blast', coach: 'Chidi Mensah', dur: '45 min', status: 'open' },
+    { time: '12:00 PM', cls: 'Flow Yoga (Virtual)', coach: 'Amaka Ibrahim', dur: '60 min', status: 'virtual' },
+    { time: '4:00 PM', cls: 'Cycle Rush', coach: 'Amaka Ibrahim', dur: '45 min', status: 'open' },
+    { time: '6:30 PM', cls: 'Crosspower', coach: 'Emeka Okonkwo', dur: '55 min', status: 'full' },
+  ],
+  sat: [
+    { time: '8:00 AM', cls: 'HIIT Blast', coach: 'Chidi Mensah', dur: '45 min', status: 'open' },
+    { time: '10:00 AM', cls: 'Box Fit', coach: 'Chidi Mensah', dur: '50 min', status: 'open' },
+    { time: '12:00 PM', cls: 'Flow Yoga', coach: 'Amaka Ibrahim', dur: '60 min', status: 'open' },
+    { time: '2:00 PM', cls: 'Iron Temple', coach: 'Emeka Okonkwo', dur: '60 min', status: 'open' },
+  ],
+};
+
+function renderSchedule(day) {
+  const rows = scheduleData[day].map(r => {
+    const badgeCls = r.status === 'open' ? 'badge-open' : r.status === 'full' ? 'badge-full' : 'badge-virtual';
+    const label = r.status === 'open' ? 'Open' : r.status === 'full' ? 'Full' : '📡 Virtual';
+    return `<tr>
+      <td style="color:var(--accent);font-weight:600;">${r.time}</td>
+      <td style="font-weight:600;">${r.cls}</td>
+      <td style="color:var(--muted);">${r.coach}</td>
+      <td style="color:var(--muted);">${r.dur}</td>
+      <td><span class="badge ${badgeCls}">${label}</span></td>
+      <td><button onclick="showToast('✅ Booked: ${r.cls} at ${r.time}')" style="background:var(--accent);color:var(--black);border:none;padding:0.3rem 0.8rem;font-size:0.72rem;letter-spacing:0.1em;font-weight:700;cursor:pointer;">BOOK</button></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('schedule-body').innerHTML = rows;
+}
+
+function showDay(btn, day) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSchedule(day);
+}
+
+renderSchedule('mon');
+
+// Toast
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Modal
+function openModal(plan) {
+  document.getElementById('modal-plan').textContent = `You selected the ${plan}. Fill in your details and we'll be in touch within 24 hours.`;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+document.getElementById('modal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+
+// Form submit
+function submitForm() { showToast('🎉 Booked! We\'ll contact you shortly.'); }
+function submitModal() { closeModal(); setTimeout(() => showToast('🎉 Welcome to Petras! Check your WhatsApp.'), 300); }
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').style.padding = window.scrollY > 50 ? '0.8rem 4rem' : '1.2rem 4rem';
+});
+</script>
+</body>
+</html>
